@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "AI Agency Landing Page"
+description = "A simple, focused landing page for an AI agency website featuring a prominent hero banner, clear positioning, and a direct call to action."
+version = "1.0.0"
+id = "artifacts/ai-agency-landing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25193
+
+[services.development]
+run = "pnpm --filter @workspace/ai-agency-landing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ai-agency-landing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ai-agency-landing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25193"
+BASE_PATH = "/"
